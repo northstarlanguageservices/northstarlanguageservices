@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>North Star Language Services LLC — Professional Interpretation Services</title>
+  <meta name="description" content="North Star Language Services provides professional Somali and multi-language interpretation services across Minnesota for healthcare, legal, and community organizations." />
+
+  <!-- Google Fonts: Cormorant Garamond (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       CSS VARIABLES & RESET
+    ============================================= */
+    :root {
+      --navy:       #0b1f3a;
+      --navy-mid:   #132d52;
+      --navy-light: #1d4270;
+      --gold:       #c9a84c;
+      --gold-light: #e2c97e;
+      --cream:      #f8f5ee;
+      --white:      #ffffff;
+      --gray-100:   #f2f4f7;
+      --gray-300:   #cdd3dc;
+      --gray-500:   #7a8494;
+      --gray-700:   #3d4557;
+      --text-main:  #1a2540;
+      --radius:     10px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+      --shadow-sm:  0 2px 12px rgba(11,31,58,0.08);
+      --shadow-md:  0 8px 32px rgba(11,31,58,0.12);
+      --shadow-lg:  0 20px 60px rgba(11,31,58,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-main);
+      background: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* =============================================
+       UTILITY CLASSES
+    ============================================= */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      color: var(--navy);
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title span { color: var(--gold); }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--gray-500);
+      max-width: 600px;
+      line-height: 1.75;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 2.25rem;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.12);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .btn:hover::after { opacity: 1; }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,168,76,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.5);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-mid);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* =============================================
+       STAR ICON (SVG inline for hero)
+    ============================================= */
+    .star-icon {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* =============================================
+       NAVIGATION
+    ============================================= */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0;
+      transition: background var(--transition), box-shadow var(--transition), padding var(--transition);
+    }
+
+    #navbar.scrolled {
+      background: var(--navy);
+      box-shadow: 0 2px 24px rgba(11,31,58,0.22);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+    }
+
+    .nav-logo-star {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-logo-text .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--white);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-logo-text .tagline {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      border-radius: 4px;
+      transition: color var(--transition), background var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-links .nav-cta a {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 600;
+      padding: 0.45rem 1.1rem;
+    }
+
+    .nav-links .nav-cta a:hover {
+      background: var(--gold-light);
+      color: var(--navy);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      top: 72px;
+      background: var(--navy);
+      z-index: 999;
+      padding: 2rem;
+      flex-direction: column;
+      gap: 0.5rem;
+      overflow-y: auto;
+    }
+
+    .mobile-nav.open { display: flex; }
+
+    .mobile-nav a {
+      display: block;
+      padding: 0.9rem 1rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: color var(--transition);
+    }
+
+    .mobile-nav a:hover { color: var(--gold); }
+
+    .mobile-nav .mobile-cta {
+      margin-top: 1rem;
+      background: var(--gold);
+      color: var(--navy) !important;
+      font-weight: 700 !important;
+      border-radius: 4px;
+      border: none;
+      text-align: center;
+    }
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    #home {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: var(--navy);
+      overflow: hidden;
+    }
+
+    /* Starfield background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 60% 40%, rgba(29,66,112,0.6) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 10% 80%, rgba(201,168,76,0.08) 0%, transparent 60%),
+        linear-gradient(160deg, #0b1f3a 0%, #0e2a4a 50%, #071729 100%);
+    }
+
+    /* Subtle geometric grid lines */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Glowing north star accent */
+    .hero-star-glow {
+      position: absolute;
+      top: 15%;
+      right: 8%;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      padding-top: 72px;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s ease forwards;
+    }
+
+    .hero-eyebrow-line {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-eyebrow-text {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      line-height: 1.08;
+      color: var(--white);
+      max-width: 780px;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.35s ease forwards;
+    }
+
+    .hero-title .accent {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.5s ease forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.65s ease forwards;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 2rem;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s ease forwards;
+      flex-wrap: wrap;
+    }
+
+    .hero-badge {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-badge-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .hero-badge-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.06em;
+      margin-top: 0.2rem;
+    }
+
+    /* =============================================
+       ABOUT SECTION
+    ============================================= */
+    #about {
+      background: var(--cream);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-card {
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 3rem;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.2) 0%, transparent 70%);
+    }
+
+    .about-card-star {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1.5rem;
+      color: var(--gold);
+    }
+
+    .about-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .about-card p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.75;
+    }
+
+    .about-accent-box {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background: var(--gold);
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .about-accent-box strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .about-accent-box span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--navy-mid);
+      letter-spacing: 0.06em;
+    }
+
+    .about-text p {
+      color: var(--gray-700);
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+
+    .about-values {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .about-value {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .about-value-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    .about-value-text strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.15rem;
+    }
+
+    .about-value-text p {
+      font-size: 0.83rem;
+      color: var(--gray-500);
+      margin: 0;
+    }
+
+    /* =============================================
+       SERVICES SECTION
+    ============================================= */
+    #services {
+      background: var(--white);
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .services-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--gray-100);
+      border-radius: var(--radius);
+      padding: 2.25rem 1.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+      border-bottom: 3px solid transparent;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      background: var(--white);
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.4rem;
+      color: var(--gold);
+      font-size: 1.4rem;
+      transition: background var(--transition);
+    }
+
+    .service-card:hover .service-icon {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .service-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.65rem;
+      line-height: 1.2;
+    }
+
+    .service-card p {
+      font-size: 0.875rem;
+      color: var(--gray-500);
+      line-height: 1.75;
+    }
+
+    /* =============================================
+       LANGUAGES SECTION
+    ============================================= */
+    #languages {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .languages-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 90% 50%, rgba(201,168,76,0.08) 0%, transparent 60%);
+    }
+
+    .languages-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .languages-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .languages-text .section-title { color: var(--white); }
+
+    .languages-text .section-subtitle { color: rgba(255,255,255,0.6); }
+
+    .languages-text p {
+      color: rgba(255,255,255,0.65);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .lang-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .lang-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .lang-card:hover {
+      background: rgba(201,168,76,0.1);
+      border-color: var(--gold);
+      transform: translateX(6px);
+    }
+
+    .lang-flag {
+      font-size: 2rem;
+      width: 48px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .lang-info strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+
+    .lang-info span {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.06em;
+    }
+
+    .lang-badge {
+      margin-left: auto;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 99px;
+    }
+
+    .lang-badge.coming { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.5); }
+
+    /* =============================================
+       WHY CHOOSE US
+    ============================================= */
+    #why {
+      background: var(--gray-100);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .why-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .why-feature {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .why-feature:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .why-feature-icon {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .why-feature h4 {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .why-feature p {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      line-height: 1.6;
+    }
+
+    .why-cta-block {
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 2.75rem;
+      color: var(--white);
+      position: sticky;
+      top: 100px;
+    }
+
+    .why-cta-block .section-label { color: var(--gold); margin-bottom: 0.75rem; }
+
+    .why-cta-block h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .why-cta-block p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.75;
+      margin-bottom: 1.75rem;
+    }
+
+    /* =============================================
+       REQUEST INTERPRETER SECTION
+    ============================================= */
+    #request {
+      background: var(--white);
+    }
+
+    .request-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .request-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      margin-top: 2rem;
+    }
+
+    .request-step {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-info strong {
+      display: block;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+
+    .step-info p {
+      font-size: 0.85rem;
+      color: var(--gray-500);
+    }
+
+    .request-cta {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 3rem;
+      text-align: center;
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .request-cta h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+
+    .request-cta p {
+      font-size: 0.9rem;
+      color: var(--gray-500);
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       JOIN INTERPRETER NETWORK SECTION
+    ============================================= */
+    #join {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .join-decor {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 80% 20%, rgba(201,168,76,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 10% 80%, rgba(201,168,76,0.06) 0%, transparent 40%);
+    }
+
+    .join-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .join-text .section-title { color: var(--white); }
+
+    .join-text p {
+      color: rgba(255,255,255,0.65);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .join-perks {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin: 1.75rem 0;
+    }
+
+    .join-perk {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .perk-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .join-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 2.75rem;
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    .join-card-icon {
+      font-size: 3rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .join-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .join-card p {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    /* =============================================
+       CONTACT SECTION
+    ============================================= */
+    #contact {
+      background: var(--cream);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    .contact-item-text strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-item-text p,
+    .contact-item-text a {
+      font-size: 0.95rem;
+      color: var(--navy);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .contact-item-text a:hover { color: var(--gold); }
+
+    .contact-message-box {
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 3rem;
+      color: var(--white);
+    }
+
+    .contact-message-box .section-label { margin-bottom: 1.25rem; }
+
+    .contact-message-box p {
+      color: rgba(255,255,255,0.65);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+      margin: 1.5rem 0;
+    }
+
+    .contact-message-box .btn + .btn { margin-top: 0.75rem; }
+
+    .btn-block {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 3rem 0 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      flex-wrap: wrap;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+      max-width: 300px;
+      margin-top: 0.75rem;
+      line-height: 1.7;
+    }
+
+    .footer-links h4 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-bottom a {
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+    }
+
+    .footer-bottom a:hover { color: var(--gold); }
+
+    /* =============================================
+       ANIMATIONS
+    ============================================= */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .languages-grid, .why-grid,
+      .request-inner, .join-inner, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { display: none; }
+      .why-cta-block { position: static; }
+    }
+
+    @media (max-width: 768px) {
+      .section { padding: 64px 0; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-features { grid-template-columns: 1fr; }
+      .hero-badges { gap: 1.25rem; }
+      .footer-top { flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 1.25rem; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { justify-content: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =============================================
+       STICKY NAVIGATION BAR
+  ============================================= -->
+  <nav id="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+
+      <!-- Logo -->
+      <a href="#home" class="nav-logo" aria-label="North Star Language Services Home">
+        <!-- Inline North Star SVG -->
+        <svg class="nav-logo-star" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="20,2 23,15 36,15 25.5,23.5 29.5,37 20,28.5 10.5,37 14.5,23.5 4,15 17,15" fill="#c9a84c"/>
+        </svg>
+        <div class="nav-logo-text">
+          <span class="name">North Star</span>
+          <span class="tagline">Language Services</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links" role="list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#languages">Languages</a></li>
+        <li><a href="#join">Join Our Network</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="nav-cta"><a href="#request">Request Interpreter</a></li>
+      </ul>
+
+      <!-- Hamburger for mobile -->
+      <button class="hamburger" aria-label="Open menu" aria-expanded="false" id="hamburgerBtn">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#home"     onclick="closeMobile()">Home</a>
+    <a href="#about"    onclick="closeMobile()">About</a>
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#languages" onclick="closeMobile()">Languages</a>
+    <a href="#join"     onclick="closeMobile()">Join Our Network</a>
+    <a href="#contact"  onclick="closeMobile()">Contact</a>
+    <a href="#request"  onclick="closeMobile()" class="mobile-cta">Request Interpreter</a>
+  </nav>
+
+
+  <!-- =============================================
+       HERO SECTION
+  ============================================= -->
+  <section id="home" aria-label="Hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-star-glow"></div>
+
+    <div class="hero-content container">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span class="hero-eyebrow-text">Minnesota's Interpretation Specialists</span>
+      </div>
+
+      <h1 class="hero-title">
+        North Star<br>
+        <span class="accent">Language Services</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Professional Interpretation Services Across Minnesota — bridging communities through clear, accurate, and confidential communication.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScyDVxbQDtJPPxWOjjAoA1UW2XpyvaRc1UrysKDga2EdllnlQ/viewform?usp=header"
+           class="btn btn-primary" target="_blank" rel="noopener">
+          <svg class="star-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M10 1l2.39 6.26L18.66 7l-4.83 4.37 1.63 6.37L10 14.27 4.54 17.74l1.63-6.37L1.34 7l6.27-.74z"/>
+          </svg>
+          Request an Interpreter
+        </a>
+        <a href="#about" class="btn btn-outline">Learn More</a>
+      </div>
+
+      <div class="hero-badges">
+        <div class="hero-badge">
+          <span class="hero-badge-num">MN</span>
+          <span class="hero-badge-label">Statewide Coverage</span>
+        </div>
+        <div class="hero-badge">
+          <span class="hero-badge-num">4+</span>
+          <span class="hero-badge-label">Service Types</span>
+        </div>
+        <div class="hero-badge">
+          <span class="hero-badge-num">100%</span>
+          <span class="hero-badge-label">Confidential</span>
+        </div>
+        <div class="hero-badge">
+          <span class="hero-badge-num">In-Person &amp; Remote</span>
+          <span class="hero-badge-label">Flexible Options</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       ABOUT SECTION
+  ============================================= -->
+  <section id="about" class="section" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Visual Card -->
+        <div class="about-visual reveal">
+          <div class="about-card">
+            <svg class="about-card-star" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polygon points="24,3 28,18 43,18 31,27.5 35,43 24,34 13,43 17,27.5 5,18 20,18" fill="#c9a84c"/>
+            </svg>
+            <h3>Bridging Language Barriers Across Minnesota</h3>
+            <p>We connect organizations with qualified professional interpreters, ensuring that language is never a barrier to receiving healthcare, legal counsel, education, or community services.</p>
+          </div>
+          <div class="about-accent-box">
+            <strong>LLC</strong>
+            <span>Established · Minnesota</span>
+          </div>
+        </div>
+
+        <!-- Text Content -->
+        <div class="about-text">
+          <span class="section-label reveal">About Us</span>
+          <h2 class="section-title reveal" id="about-title">Our <span>Mission</span></h2>
+          <div class="reveal">
+            <p>
+              North Star Language Services LLC is a Minnesota-based interpretation agency dedicated to connecting communities with the qualified interpreters they need. We believe that every person deserves access to clear communication — regardless of the language they speak.
+            </p>
+            <p>
+              Our team supports healthcare providers, legal professionals, schools, social service agencies, and government organizations across Minnesota with reliable, accurate interpretation. We specialize in Somali and other high-demand languages.
+            </p>
+          </div>
+
+          <div class="about-values reveal">
+            <div class="about-value">
+              <div class="about-value-icon" aria-hidden="true">🏥</div>
+              <div class="about-value-text">
+                <strong>Healthcare &amp; Medical</strong>
+                <p>Supporting clinics and hospitals to communicate clearly with patients.</p>
+              </div>
+            </div>
+            <div class="about-value">
+              <div class="about-value-icon" aria-hidden="true">⚖️</div>
+              <div class="about-value-text">
+                <strong>Legal &amp; Court Services</strong>
+                <p>Ensuring fair access to justice through accurate legal interpretation.</p>
+              </div>
+            </div>
+            <div class="about-value">
+              <div class="about-value-icon" aria-hidden="true">🤝</div>
+              <div class="about-value-text">
+                <strong>Community &amp; Government</strong>
+                <p>Connecting social service organizations and government agencies with communities.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       SERVICES SECTION
+  ============================================= -->
+  <section id="services" class="section" aria-labelledby="services-title">
+    <div class="container">
+      <div class="services-header">
+        <span class="section-label reveal">What We Offer</span>
+        <h2 class="section-title reveal" id="services-title">Our <span>Services</span></h2>
+        <p class="section-subtitle reveal">Professional interpretation services tailored to the needs of healthcare providers, legal organizations, and community programs throughout Minnesota.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Medical Interpretation -->
+        <div class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">🏥</div>
+          <h3>Medical Interpretation</h3>
+          <p>Accurate, confidential interpretation for hospitals, clinics, and healthcare appointments. We help patients and providers communicate effectively for better health outcomes.</p>
+        </div>
+
+        <!-- Legal Interpretation -->
+        <div class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">⚖️</div>
+          <h3>Legal Interpretation</h3>
+          <p>Professional interpretation for law firms, courts, depositions, and legal consultations. We ensure clients fully understand legal proceedings and their rights.</p>
+        </div>
+
+        <!-- Community Interpretation -->
+        <div class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">🤝</div>
+          <h3>Community Interpretation</h3>
+          <p>Supporting schools, social service agencies, government organizations, and community programs to serve their clients with clear and accessible communication.</p>
+        </div>
+
+        <!-- Remote Interpretation -->
+        <div class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">💻</div>
+          <h3>Remote Interpretation</h3>
+          <p>Phone and video interpretation options for flexible, immediate access to language support — whether your appointment is in-person or virtual, we're available.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       LANGUAGES SECTION
+  ============================================= -->
+  <section id="languages" class="section" aria-labelledby="languages-title">
+    <div class="container languages-inner">
+      <div class="languages-bg"></div>
+      <div class="languages-grid">
+
+        <div class="languages-text">
+          <span class="section-label reveal">Communication Without Barriers</span>
+          <h2 class="section-title reveal" id="languages-title">Languages <span>We Serve</span></h2>
+          <div class="reveal">
+            <p>
+              North Star Language Services currently provides professional interpretation services for Somali and English. We understand the critical communication needs of Minnesota's Somali community — one of the largest in the United States.
+            </p>
+            <p>
+              Additional languages will be added as our interpreter network continues to grow. We are committed to expanding our language offerings to meet the diverse needs of Minnesota communities.
+            </p>
+          </div>
+        </div>
+
+        <div class="lang-cards reveal">
+          <div class="lang-card">
+            <div class="lang-flag" aria-hidden="true">🇸🇴</div>
+            <div class="lang-info">
+              <strong>Somali</strong>
+              <span>AVAILABLE NOW</span>
+            </div>
+            <span class="lang-badge">Primary</span>
+          </div>
+
+          <div class="lang-card">
+            <div class="lang-flag" aria-hidden="true">🇺🇸</div>
+            <div class="lang-info">
+              <strong>English</strong>
+              <span>AVAILABLE NOW</span>
+            </div>
+            <span class="lang-badge">Primary</span>
+          </div>
+
+          <div class="lang-card">
+            <div class="lang-flag" aria-hidden="true">🌐</div>
+            <div class="lang-info">
+              <strong>Additional Languages</strong>
+              <span>EXPANDING NETWORK</span>
+            </div>
+            <span class="lang-badge coming">Coming Soon</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       WHY CHOOSE US SECTION
+  ============================================= -->
+  <section id="why" class="section" aria-labelledby="why-title">
+    <div class="container">
+      <div class="why-grid">
+
+        <div>
+          <span class="section-label reveal">Why North Star</span>
+          <h2 class="section-title reveal" id="why-title">Built on <span>Trust &amp; Reliability</span></h2>
+          <p class="section-subtitle reveal" style="margin-bottom:2rem;">
+            We understand that interpretation is more than words — it's about trust, accuracy, and ensuring every person is heard.
+          </p>
+
+          <div class="why-features">
+            <div class="why-feature reveal">
+              <div class="why-feature-icon" aria-hidden="true">🎓</div>
+              <h4>Professional Interpreters</h4>
+              <p>Qualified interpreters vetted for accuracy and professionalism across all service areas.</p>
+            </div>
+            <div class="why-feature reveal">
+              <div class="why-feature-icon" aria-hidden="true">📅</div>
+              <h4>Reliable Scheduling</h4>
+              <p>Consistent and punctual service you can depend on for every appointment.</p>
+            </div>
+            <div class="why-feature reveal">
+              <div class="why-feature-icon" aria-hidden="true">🔒</div>
+              <h4>Confidential Communication</h4>
+              <p>All interactions handled with strict confidentiality and professional discretion.</p>
+            </div>
+            <div class="why-feature reveal">
+              <div class="why-feature-icon" aria-hidden="true">📍</div>
+              <h4>Statewide Coverage</h4>
+              <p>Serving clients and organizations throughout the entire state of Minnesota.</p>
+            </div>
+            <div class="why-feature reveal">
+              <div class="why-feature-icon" aria-hidden="true">🖥️</div>
+              <h4>Flexible Options</h4>
+              <p>In-person, phone, and video interpretation to fit the needs of your organization.</p>
+            </div>
+            <div class="why-feature reveal">
+              <div class="why-feature-icon" aria-hidden="true">💬</div>
+              <h4>Responsive Support</h4>
+              <p>Dedicated support to ensure smooth scheduling and a seamless experience.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="why-cta-block reveal">
+            <span class="section-label">Ready to Get Started?</span>
+            <h3>Request an Interpreter for Your Organization</h3>
+            <p>Whether you need interpretation for a medical appointment, legal proceeding, or community program, we're here to help. Complete our request form to get started.</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScyDVxbQDtJPPxWOjjAoA1UW2XpyvaRc1UrysKDga2EdllnlQ/viewform?usp=header"
+               class="btn btn-primary btn-block"
+               target="_blank" rel="noopener">
+              Request an Interpreter
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       REQUEST INTERPRETER SECTION
+  ============================================= -->
+  <section id="request" class="section" aria-labelledby="request-title">
+    <div class="container">
+      <div class="request-inner">
+
+        <div>
+          <span class="section-label reveal">For Organizations</span>
+          <h2 class="section-title reveal" id="request-title">Request an <span>Interpreter</span></h2>
+          <p class="section-subtitle reveal">
+            We make it simple for hospitals, clinics, law firms, schools, and community organizations to connect with a qualified interpreter.
+          </p>
+
+          <div class="request-steps">
+            <div class="request-step reveal">
+              <div class="step-num">1</div>
+              <div class="step-info">
+                <strong>Complete the Request Form</strong>
+                <p>Fill out our online interpreter request form with your appointment details, language needs, and service type.</p>
+              </div>
+            </div>
+            <div class="request-step reveal">
+              <div class="step-num">2</div>
+              <div class="step-info">
+                <strong>We Match You with an Interpreter</strong>
+                <p>Our team reviews your request and connects you with a qualified interpreter suited to your specific needs.</p>
+              </div>
+            </div>
+            <div class="request-step reveal">
+              <div class="step-num">3</div>
+              <div class="step-info">
+                <strong>Confirmation &amp; Service</strong>
+                <p>Receive confirmation of your interpreter assignment. We'll be there in-person, by phone, or by video.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="request-cta reveal">
+          <svg style="width:52px;height:52px;margin-bottom:1.25rem;" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <polygon points="24,3 28,18 43,18 31,27.5 35,43 24,34 13,43 17,27.5 5,18 20,18" fill="#c9a84c"/>
+          </svg>
+          <h3>Schedule Your Interpreter Today</h3>
+          <p>
+            For interpreter requests, please complete our online request form. You may also contact us directly by email. We're committed to responding promptly to every inquiry.
+          </p>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScyDVxbQDtJPPxWOjjAoA1UW2XpyvaRc1UrysKDga2EdllnlQ/viewform?usp=header"
+             class="btn btn-primary btn-block"
+             target="_blank" rel="noopener">
+            Request an Interpreter
+          </a>
+          <div style="margin-top:1rem;">
+            <a href="mailto:northstarlanguageservices@gmail.com" class="btn btn-navy btn-block">
+              Email Us Directly
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       INTERPRETER RECRUITMENT SECTION
+  ============================================= -->
+  <section id="join" class="section" aria-labelledby="join-title">
+    <div class="join-decor"></div>
+    <div class="container join-inner">
+
+      <div class="join-text">
+        <span class="section-label reveal">Join Our Team</span>
+        <h2 class="section-title reveal" id="join-title" style="color:var(--white);">Join Our Interpreter <span>Network</span></h2>
+        <div class="reveal">
+          <p>
+            Are you a fluent Somali or multilingual interpreter? North Star Language Services is building a network of qualified freelance interpreters across Minnesota.
+          </p>
+          <p>
+            We welcome skilled interpreters who are professional, reliable, and passionate about connecting communities. Whether you specialize in medical, legal, or community settings — we want to hear from you.
+          </p>
+        </div>
+
+        <div class="join-perks reveal">
+          <div class="join-perk">
+            <div class="perk-check" aria-hidden="true">✓</div>
+            Flexible freelance scheduling — work when you're available
+          </div>
+          <div class="join-perk">
+            <div class="perk-check" aria-hidden="true">✓</div>
+            Serve meaningful interpreter assignments across Minnesota
+          </div>
+          <div class="join-perk">
+            <div class="perk-check" aria-hidden="true">✓</div>
+            In-person and remote assignment options available
+          </div>
+          <div class="join-perk">
+            <div class="perk-check" aria-hidden="true">✓</div>
+            Join a growing professional interpreter network
+          </div>
+          <div class="join-perk">
+            <div class="perk-check" aria-hidden="true">✓</div>
+            Make a difference in your community
+          </div>
+        </div>
+      </div>
+
+      <div class="join-card reveal">
+        <div class="join-card-icon" aria-hidden="true">🌟</div>
+        <h3>Apply as an Interpreter</h3>
+        <p>
+          Ready to join our network? Complete our interpreter application form. We'll review your qualifications and reach out to discuss available opportunities.
+        </p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSewzeaeCKE1Szu7AB5l_tJsQDXJ2kZYYnXil5KFx2qPePBlIw/viewform?usp=header"
+           class="btn btn-primary btn-block"
+           target="_blank" rel="noopener">
+          Apply as an Interpreter
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       CONTACT SECTION
+  ============================================= -->
+  <section id="contact" class="section" aria-labelledby="contact-title">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3.5rem;">
+        <span class="section-label reveal">Get In Touch</span>
+        <h2 class="section-title reveal" style="text-align:center;" id="contact-title">Contact <span>Us</span></h2>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <div class="contact-details">
+            <div class="contact-item reveal">
+              <div class="contact-icon" aria-hidden="true">🏢</div>
+              <div class="contact-item-text">
+                <strong>Business Name</strong>
+                <p>North Star Language Services LLC</p>
+              </div>
+            </div>
+            <div class="contact-item reveal">
+              <div class="contact-icon" aria-hidden="true">👤</div>
+              <div class="contact-item-text">
+                <strong>Business Owner</strong>
+                <p>Salmaan Sahal</p>
+              </div>
+            </div>
+            <div class="contact-item reveal">
+              <div class="contact-icon" aria-hidden="true">📍</div>
+              <div class="contact-item-text">
+                <strong>Service Area</strong>
+                <p>Minnesota, United States</p>
+              </div>
+            </div>
+            <div class="contact-item reveal">
+              <div class="contact-icon" aria-hidden="true">✉️</div>
+              <div class="contact-item-text">
+                <strong>Email</strong>
+                <a href="mailto:northstarlanguageservices@gmail.com">northstarlanguageservices@gmail.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-message-box reveal">
+          <span class="section-label">How to Reach Us</span>
+          <p>
+            For interpreter requests, please complete our online request form — it's the fastest way to schedule service. You're also welcome to reach us directly by email for any general inquiries.
+          </p>
+          <div class="contact-divider"></div>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScyDVxbQDtJPPxWOjjAoA1UW2XpyvaRc1UrysKDga2EdllnlQ/viewform?usp=header"
+             class="btn btn-primary btn-block"
+             target="_blank" rel="noopener">
+            Request an Interpreter
+          </a>
+          <div style="margin-top:0.75rem;">
+            <a href="mailto:northstarlanguageservices@gmail.com"
+               class="btn btn-outline btn-block">
+              Email Us
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       FOOTER
+  ============================================= -->
+  <footer aria-label="Footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo" style="margin-bottom:0.5rem;" aria-label="North Star Language Services">
+            <svg style="width:28px;height:28px;flex-shrink:0;" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <polygon points="20,2 23,15 36,15 25.5,23.5 29.5,37 20,28.5 10.5,37 14.5,23.5 4,15 17,15" fill="#c9a84c"/>
+            </svg>
+            <div class="nav-logo-text">
+              <span class="name">North Star Language Services LLC</span>
+            </div>
+          </a>
+          <p>Professional interpretation services across Minnesota — bridging language barriers in healthcare, legal services, education, and community programs.</p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#languages">Languages</a></li>
+            <li><a href="#request">Request Interpreter</a></li>
+            <li><a href="#join">Join Our Network</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-links">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:northstarlanguageservices@gmail.com">northstarlanguageservices@gmail.com</a></li>
+            <li><a href="#request">Request an Interpreter →</a></li>
+            <li><a href="#join">Apply as Interpreter →</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> North Star Language Services LLC · Minnesota, United States. All rights reserved.</p>
+        <p>Serving communities throughout <a href="#about">Minnesota</a></p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- =============================================
+       JAVASCRIPT
+  ============================================= -->
+  <script>
+    /* ---- Dynamic copyright year ---- */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ---- Navbar scroll behavior ---- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    /* ---- Mobile hamburger menu ---- */
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileNav    = document.getElementById('mobileNav');
+
+    hamburgerBtn.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      hamburgerBtn.classList.toggle('open', isOpen);
+      hamburgerBtn.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    function closeMobile() {
+      mobileNav.classList.remove('open');
+      hamburgerBtn.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    /* ---- Scroll reveal animation ---- */
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger based on order within the viewport batch
+          entry.target.style.transitionDelay = (i * 0.07) + 's';
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ---- Smooth scroll for anchor links ---- */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const navH = document.getElementById('navbar').offsetHeight;
+          const top  = target.getBoundingClientRect().top + window.scrollY - navH;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
